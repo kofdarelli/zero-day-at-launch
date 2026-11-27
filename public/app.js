@@ -83,6 +83,9 @@
   story.addEventListener("click", nextBeat);
 
   function hud(text) {
+    if (currentScreen !== "play") return;
+    const box = $("hud");
+    while (box.children.length >= 3) box.firstChild.remove();
     const el = document.createElement("div");
     el.className = "hud-item";
     el.textContent = text;
