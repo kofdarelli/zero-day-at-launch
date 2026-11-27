@@ -10,5 +10,9 @@
   "r2_buckets": [
     { "binding": "VIDEOS", "bucket_name": "zero-day-videos" }
   ],
+  "routes": [
+    { "pattern": "zeroday.mun.org.lb", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "observability": { "enabled": true }
 }

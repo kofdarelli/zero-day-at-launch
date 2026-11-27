@@ -3,12 +3,12 @@
 INDE 410 Engineering Ethics group project: a Telltale-style branching story.
 Cast: Mark (CEO) · Alex (Security Engineer) · Charbel (CTO) · Ali (VP of Product & AI) · John (Database Lead)
 
-**Live site:** https://zero-day-at-launch.kofdarc.workers.dev
+**Live site:** https://zeroday.mun.org.lb (backup: https://zero-day-at-launch.kofdarc.workers.dev)
 
 ## How it works
 - `public/`: the website. Title screen, then the Part 1 video, then pick a scenario (A–D), then that scenario's video, then back to the picker.
 - `public/story.js`: names, video file names and choice text.
-- `src/index.js`: Cloudflare Worker that serves the site and streams videos from the R2 bucket `zero-day-videos` (range requests, cached at the edge).
+- `src/index.js`: Cloudflare Worker that serves the site and streams videos from the R2 bucket `zero-day-videos`, cached in Cloudflare's edge cache on the custom domain. Re-uploading a video replaces the cached copy automatically.
 
 ## Adding the videos
 Name the files exactly like this and put them in a `videos/` folder (git ignores it):
