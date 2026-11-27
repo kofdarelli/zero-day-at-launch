@@ -35,8 +35,39 @@
       <h2>Choose your argument</h2>
       <div class="cards" id="cards"></div>
       <button class="link" id="btn-replay">↺ Watch Part 1 again</button>
+      <button class="link" id="btn-map-2">View 14-Concept Ethics Map</button>
     </div>
   </section>
+
+  <!-- END OF A SCENARIO -->
+  <section id="screen-end" class="screen">
+    <div class="wrap">
+      <p class="kicker amber" id="end-kicker"></p>
+      <h2 id="end-title"></h2>
+      <p class="sub">Rewind to the boardroom to test another choice, or review the INDE 410 concept map.</p>
+      <div class="row">
+        <button class="btn primary" id="btn-rewind">◀◀ Rewind to boardroom</button>
+        <button class="btn" id="btn-map">View 14-Concept Ethics Map</button>
+        <button class="btn" id="btn-restart">↺ Replay from start</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETHICS MAP POPUP -->
+  <div id="map" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="map-title">
+      <div class="modal-head">
+        <h3 id="map-title">INDE 410 Concept Coverage Map (14 Concepts)</h3>
+        <button class="btn small" id="btn-map-close">✕ Close</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Concept</th><th>Unit</th><th>Where</th><th>How it appears</th></tr></thead>
+          <tbody id="map-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
   <script src="story.js"></script>
   <script src="app.js"></script>
