@@ -1,0 +1,10 @@
+{
+  "name": "zero-day-at-launch",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "upload": "./scripts/upload-videos.sh videos"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
