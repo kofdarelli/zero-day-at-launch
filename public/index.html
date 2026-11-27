@@ -11,68 +11,31 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="hud" aria-live="polite"></div>
-
   <!-- TITLE -->
   <section id="screen-title" class="screen active">
-    <div class="title-wrap">
+    <div class="wrap">
       <p class="kicker">INDE 410 · Engineering Ethics</p>
       <h1>Zero-Day<br>at Launch</h1>
       <p class="sub">48 hours before launch. One decision. Four endings.</p>
-      <button class="btn primary" id="btn-start">▶ Begin</button>
-      <button class="btn ghost" id="btn-skip-choice">Skip to the choice</button>
-      <p class="progress" id="progress"></p>
-      <p class="cast-line" id="cast-line"></p>
-      <button class="link" id="btn-credits-title">Credits</button>
+      <button class="btn primary" id="btn-start">▶ Play Part 1</button>
+      <p class="names" id="names"></p>
     </div>
   </section>
 
-  <!-- PLAYER (video or story mode) -->
+  <!-- VIDEO -->
   <section id="screen-play" class="screen">
-    <video id="video" playsinline preload="auto"></video>
-    <div id="story" class="story">
-      <p class="month" id="story-month"></p>
-      <p class="who" id="story-who"></p>
-      <p class="line" id="story-line"></p>
-      <p class="hint">Click, tap or press Space to continue</p>
-    </div>
+    <video id="video" playsinline controls preload="auto"></video>
+    <p class="missing" id="missing">This video hasn’t been uploaded yet.</p>
     <button class="btn small skip" id="btn-skip">Skip ▸▸</button>
   </section>
 
   <!-- CHOICE -->
   <section id="screen-choice" class="screen">
-    <div class="choice-wrap">
+    <div class="wrap">
       <p class="kicker amber">Mark — it’s your call</p>
       <h2>Choose your argument</h2>
-      <p class="sub">48 hours to launch</p>
-      <div class="timer"><div class="timer-bar" id="timer-bar"></div></div>
-      <p class="timer-text" id="timer-text">10</p>
       <div class="cards" id="cards"></div>
-    </div>
-  </section>
-
-  <!-- ENDING CARD -->
-  <section id="screen-ending" class="screen">
-    <div class="ending-wrap">
-      <p class="kicker" id="end-kicker"></p>
-      <h2 id="end-title"></h2>
-      <p class="sub" id="end-scenario"></p>
-      <ul class="lessons" id="end-lessons"></ul>
-      <div class="row">
-        <button class="btn primary" id="btn-rewind">◀◀ Rewind to boardroom</button>
-        <button class="btn ghost" id="btn-credits">View credits</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CREDITS -->
-  <section id="screen-credits" class="screen">
-    <div class="credits-wrap">
-      <p class="kicker">Public safety is not negotiable.</p>
-      <h2>Zero-Day at Launch</h2>
-      <p class="sub">INDE 410 — Engineering Ethics Group Project</p>
-      <ul class="cast" id="cast"></ul>
-      <button class="btn primary" id="btn-home">Back to start</button>
+      <button class="link" id="btn-replay">↺ Watch Part 1 again</button>
     </div>
   </section>
 

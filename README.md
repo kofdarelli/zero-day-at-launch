@@ -6,10 +6,9 @@ Cast: Mark (CEO) · Alex (Security Engineer) · Charbel (CTO) · Ali (VP of Prod
 **Live site:** https://zero-day-at-launch.kofdarc.workers.dev
 
 ## How it works
-- `public/`: the website (title, then intro, then a 10-second choice, then one of 4 endings, then a lessons card, with rewind).
-- `public/story.js`: all script text, cast names and ending lessons. Edit names here.
+- `public/`: the website. Title screen, then the Part 1 video, then pick a scenario (A–D), then that scenario's video, then back to the picker.
+- `public/story.js`: names, video file names and choice text.
 - `src/index.js`: Cloudflare Worker that serves the site and streams videos from the R2 bucket `zero-day-videos` (range requests, cached at the edge).
-- If a scene's video isn't uploaded yet, that scene plays as text ("story mode"), so the site always works.
 
 ## Adding the videos
 Name the files exactly like this and put them in a `videos/` folder (git ignores it):
