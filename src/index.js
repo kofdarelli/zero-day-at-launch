@@ -17,7 +17,8 @@ export default {
   },
 };
 
-const CACHE_CONTROL = "public, max-age=86400";
+const CACHE_CONTROL = "public, max-age=86400"; // edge copy (keyed by ETag)
+const BROWSER_CACHE_CONTROL = "public, no-cache"; // browser keeps it but re-checks
 
 async function serveVideo(request, env, ctx, url, key) {
   if (!/^[\w.-]+$/.test(key)) return new Response("Not found", { status: 404 });
@@ -29,6 +30,13 @@ async function serveVideo(request, env, ctx, url, key) {
   if (!head) return new Response("Not found", { status: 404 });
 
   const headers = baseHeaders(head);
+  // Browsers must re-check (cheap, via ETag) so a re-uploaded video shows up right away.
+  headers.set("cache-control", BROWSER_CACHE_CONTROL);
+
+  const inm = request.headers.get("if-none-match");
+  if (inm && inm.split(",").map((s) => s.trim()).includes(head.httpEtag)) {
+    return new Response(null, { status: 304, headers });
+  }
 
   if (request.method === "HEAD") {
     headers.set("content-length", String(head.size));
@@ -45,6 +53,7 @@ async function serveVideo(request, env, ctx, url, key) {
   if (cached) {
     const res = new Response(cached.body, cached);
     res.headers.set("x-video-cache", "HIT");
+    res.headers.set("cache-control", BROWSER_CACHE_CONTROL);
     return res;
   }
 
